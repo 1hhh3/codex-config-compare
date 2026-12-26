@@ -1,0 +1,4 @@
+{"type":"turn.started"}
+{"type":"item.started","item":{"type":"command_execution","command":"python3 -m unittest","id":"c1"}}
+{"type":"item.completed","item":{"type":"command_execution","command":"python3 -m unittest","id":"c1","exit_code":0}}
+{"type":"turn.completed","usage":{"input_tokens":1400,"cached_input_tokens":512,"output_tokens":210}}

@@ -1,0 +1,2 @@
+{"type":"item.completed","item":{"type":"command_execution","command":"npm test","exit_code":1}}
+{"type":"turn.failed"}

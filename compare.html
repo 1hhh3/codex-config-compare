@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-pmY5QCtOvgyShJgd31D43mk9KVK5i4rNX4ch7/jK/XA='; base-uri 'none'; form-action 'none'">
+<title>Codex · 日志对比</title>
+<style>
+*{box-sizing:border-box}
+body{margin:4vh auto;padding:0 4%;max-width:1080px;background:#f4f6fa;color:#19263c;font:16px/1.6 system-ui;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:.55em 0}h2{font-size:1.14rem}h3{font-size:1rem}
+header,small,p{color:#53627a}header{font:bold 13px monospace;letter-spacing:.14em}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+section,details,select{background:white;border:1px solid #d7dfeb;border-radius:12px}
+section{padding:10px 5% 22px;border-top:4px solid var(--accent)}
+section:first-child,[data-group=A]{--accent:#2758bd}
+section:last-child,[data-group=B]{--accent:#00756d}
+b{color:var(--accent);margin-right:6px}
+strong{font-size:2rem}div,nav{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center}
+.tokens,article{border-top:1px solid #e0e6ee;padding-top:14px}
+.tokens span{flex:1;min-width:5em}.tokens small{display:block}
+nav{margin:16px 0}select{font:inherit;padding:7px;color:inherit}
+details{margin:8px 0}summary,article{padding:14px 18px}summary{cursor:pointer}
+summary small{display:inline-block;margin-left:8px}em{font-style:normal;background:#edf1f8;border-radius:5px;padding:2px 7px}
+[data-state=失败] em{background:#ffe9df;color:#913110}
+[data-state=完成] em{background:#daf5ed;color:#046652}
+code{white-space:pre-wrap;display:block;background:#f4f6fa;padding:12px}
+@media(max-width:720px){main{grid-template-columns:1fr}summary small{display:block;margin-left:0}}
+</style>
+<header>CODEX / LOCAL</header>
+<h1>运行对比</h1>
+<p>完成仅表示收到回合完成事件。测试命令记录无法证明代码通过独立验收。</p>
+<main>$cards</main>
+<p>Token 数字下方为有效运行数 / 总数。缓存属于输入。耗时未知。</p>
+<nav><h2>运行明细</h2>
+<label>组别 <select id="group"><option value="">全部</option><option>A</option><option>B</option></select></label>
+<label>状态 <select id="state"><option value="">全部</option><option>完成</option><option>失败</option><option>未知</option></select></label>
+<output></output></nav>
+$details
+<script>
+const rows = document.querySelectorAll('details');
+const filters = Array.from(document.querySelectorAll('select'));
+function filterRows() {
+  let count = 0;
+  for (const row of rows) {
+    row.hidden = filters.some(f => f.value && row.dataset[f.id] !== f.value);
+    if (!row.hidden) count++;
+  }
+  document.querySelector('output').textContent = count ? '显示 ' + count + ' 条' : '无匹配运行';
+}
+for (const control of filters) control.addEventListener('change', filterRows);
+filterRows();
+</script>
+</html>
